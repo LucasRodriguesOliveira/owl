@@ -2,9 +2,9 @@
 #define OWL_PLATFORM_STATE_LISTENER_H
 
 //std
-#include <cstring>
-#include <iostream> // std::cout
-#include <format>   // std::format
+#include <cassert>  // assert
+#include <cstring>  // std::strcmp
+#include <string>   // std::string
 
 // wayland
 #include <wayland-client-core.h>
@@ -22,6 +22,8 @@ namespace owl {
           owl::platform::Global* g{ static_cast<owl::platform::Global*>(data) };
 
           if (std::strcmp(interface, "wl_compositor") == 0) {
+            assert(version >= 4 && "[ERR]: wl_compositor version must be at least 4 or greater");
+
             if (version >= 4) {
               g->compositor.reset(bindGlobal<wl_compositor>(registry, name, wl_compositor_interface, version));
             }
@@ -30,10 +32,11 @@ namespace owl {
           } else if (std::strcmp(interface, "xdg_wm_base") == 0) {
             g->shell.reset(bindGlobal<xdg_wm_base>(registry, name, xdg_wm_base_interface, version));
           } else if (std::strcmp(interface, "wl_seat") == 0) {
+            std::string warnMessage{ "[WRN]: Seat version not compatible \"v" + std::to_string(version) + "\"" };
+            assert(version >= 5 && warnMessage.c_str());
+
             if (version >= 5) {
               g->seat.reset(bindGlobal<wl_seat>(registry, name, wl_seat_interface, version));
-            } else {
-              std::cout << std::format("[WRN]: Seat version not compatible (v: {})\n", version);
             }
           }
         },
