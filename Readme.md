@@ -5,7 +5,8 @@ A small C++20 library that opens a Wayland window and gives you a pixel buffer t
 ## Requirements
 
 - Linux with a Wayland session (`echo $XDG_SESSION_TYPE` should print `wayland`)
-- A C++20 compiler (GCC 11+ or Clang 14+), CMake 3.20+
+- A C++20 compiler (GCC 13+ or Clang 17+), CMake 3.20+
+- libwayland-client 1.26.0 or newer
 - On Fedora:
 
 ```
@@ -26,6 +27,10 @@ Ninja is optional (which you probably know at this point), choose the best optio
 |-------------------------|---------|------------------------------------------------------|
 | `OWL_BUILD_SAMPLES`     | `OFF`   | Build the programs in `samples/`                     |
 | `CMAKE_BUILD_TYPE`      | (none)  | Use `Debug` while developing (gives `gdb` line info) |
+
+## Samples
+- `Square`: draws a red square
+- `Keyboard`: prints W/A/S/D presses, Esc closes
 
 ## Using owl
 
@@ -62,6 +67,20 @@ Things to know:
 - `window.Draw(x, y, color)` ignores pixels outside the window.
 - `window.Close()` ends the loop after the current frame.
 - Errors (no compositor, missing protocol, lost connection) are thrown as exceptions.
+
+## Input
+```cpp
+owl::Run(400, 400, [](owl::platform::Window& window) {
+  auto& input{ window.GetInput() };
+
+  if (input.Key(KEY_ESC).pressed)     window.Close();
+  if (input.Button(BTN_LEFT).pressed) { /* input.mousePos.first, input.mousePos.second */ }
+});
+```
+- Key codes are Linux evdev codes from `<linux/input-event-codes.h>` (`KEY_A`, `BTN_LEFT`, ...).
+- `pressed` and `released` are true for one frame; `held` is true while down.
+- Keys are physical keys, independent of keyboard layout.
+- `mousePos` is in window pixels.
 
 ## Using owl from another CMake project
 
