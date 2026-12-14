@@ -23,13 +23,13 @@ namespace owl {
 
     struct Input {
       // first{ x }, second{ y }
-      std::pair<core::DataType::i32, core::DataType::i32> mousePos;
+      std::pair<core::DataType::i32, core::DataType::i32> mousePos{};
 
       wl::DataType::KeyboardPtr keyboard;
       wl::DataType::PointerPtr  pointer;
 
-      std::array<KeyState, KEY_MAX> keys;
-      std::array<KeyState, 5> mouseBtns;
+      std::array<KeyState, KEY_MAX> keys{};
+      std::array<KeyState, 5> mouseBtns{};
 
       void Key(core::DataType::ui32 code, bool isDown) {
         KeyState& key{ keys[code] };
