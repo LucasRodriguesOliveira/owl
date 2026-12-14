@@ -31,6 +31,9 @@ namespace owl {
         OWL_WL_DESTROY(xdg_surface, xdg_surface_destroy);
         OWL_WL_DESTROY(xdg_toplevel, xdg_toplevel_destroy);
         OWL_WL_DESTROY(xdg_wm_base, xdg_wm_base_destroy);
+        OWL_WL_DESTROY(wl_seat, wl_seat_release);
+        OWL_WL_DESTROY(wl_keyboard, wl_keyboard_release);
+        OWL_WL_DESTROY(wl_pointer, wl_pointer_release);
 
         template<typename T>
         using wlPtr = std::unique_ptr<T, WlDestroy<T>>;
@@ -46,6 +49,9 @@ namespace owl {
         using XdgSurfacePtr = wlPtr<xdg_surface>;
         using TopLevelPtr   = wlPtr<xdg_toplevel>;
         using ShellPtr      = wlPtr<xdg_wm_base>;
+        using SeatPtr       = wlPtr<wl_seat>;
+        using KeyboardPtr   = wlPtr<wl_keyboard>;
+        using PointerPtr    = wlPtr<wl_pointer>;
       };
     };
   };

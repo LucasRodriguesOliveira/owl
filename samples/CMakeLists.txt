@@ -4,3 +4,4 @@ function(owl_add_sample name)
 endfunction()
 
 owl_add_sample(Square square/main.cpp)
+owl_add_sample(Keyboard keyboard/main.cpp)

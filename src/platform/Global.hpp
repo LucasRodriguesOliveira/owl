@@ -15,6 +15,7 @@ namespace owl {
       wl::DataType::CompositorPtr compositor;
       wl::DataType::ShmPtr        shm;
       wl::DataType::ShellPtr      shell;
+      wl::DataType::SeatPtr       seat;
 
       bool isPopulated() const noexcept {
         return compositor && shm && shell;

@@ -3,6 +3,8 @@
 
 //std
 #include <cstring>
+#include <iostream> // std::cout
+#include <format>   // std::format
 
 // wayland
 #include <wayland-client-core.h>
@@ -27,6 +29,12 @@ namespace owl {
             g->shm.reset(bindGlobal<wl_shm>(registry, name, wl_shm_interface, version));
           } else if (std::strcmp(interface, "xdg_wm_base") == 0) {
             g->shell.reset(bindGlobal<xdg_wm_base>(registry, name, xdg_wm_base_interface, version));
+          } else if (std::strcmp(interface, "wl_seat") == 0) {
+            if (version >= 5) {
+              g->seat.reset(bindGlobal<wl_seat>(registry, name, wl_seat_interface, version));
+            } else {
+              std::cout << std::format("[WRN]: Seat version not compatible (v: {})\n", version);
+            }
           }
         },
 

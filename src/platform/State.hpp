@@ -1,10 +1,16 @@
 #ifndef OWL_PLATFORM_STATE_H
 #define OWL_PLATFORM_STATE_H
 
+//wayland
+#include <wayland-client-protocol.h>
+
 //owl
-#include "Global.hpp"
-#include "StateListener.hpp"
 #include "WaylandPtr.hpp"
+#include "Global.hpp"
+#include "Input.hpp"
+
+#include "StateListener.hpp"
+#include "InputListener.hpp"
 
 namespace owl {
   namespace platform {
@@ -13,6 +19,7 @@ namespace owl {
       wl::DataType::RegistryPtr registry;
 
       owl::platform::Global global;
+      owl::platform::Input  input;
 
       State(const State&) = delete;
       State& operator=(const State&) = delete;
@@ -50,6 +57,11 @@ namespace owl {
         }
 
         xdg_wm_base_add_listener(global.shell.get(), &Listener::shell_listener, nullptr);
+
+        if (global.seat) {
+          wl_seat_add_listener(global.seat.get(), &Listener::seatListener, &input);
+          Roundtrip();
+        }
       }
     };
   };

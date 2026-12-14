@@ -109,6 +109,8 @@ namespace owl {
         wl_surface_commit(surface.get());
 
         frameBuffer = nullptr;
+
+        state.input.Clear();
       }
 
       void ApplyResize() {
@@ -142,6 +144,8 @@ namespace owl {
           pendingHeight = h;
         }
       }
+
+      Input& GetInput() noexcept { return state.input; }
 
     private:
       void createBuffers() {
