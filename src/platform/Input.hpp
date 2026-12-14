@@ -60,17 +60,13 @@ namespace owl {
       KeyState& Button(core::DataType::ui32 code) noexcept { return mouseBtns[code - BTN_LEFT]; }
 
       void ReleaseAll() {
-        const auto releaseKey = [](KeyState& key) { key = KeyState{ false, true, false }; };
-
-        std::for_each(std::begin(keys), std::end(keys), releaseKey);
-        std::for_each(std::begin(mouseBtns), std::end(mouseBtns), releaseKey);
+        for (auto& k : keys)      if (k.held) k = KeyState{ false, true, false };
+        for (auto& b : mouseBtns) if (b.held) b = KeyState{ false, true, false };
       }
 
       void Clear() {
-        const auto resetKey = [](KeyState& key) { key = { false, false, key.held }; };
-
-        std::for_each(std::begin(keys), std::end(keys), resetKey);
-        std::for_each(std::begin(mouseBtns), std::end(mouseBtns), resetKey);
+        for (auto& k : keys)      k = { false, false, k.held };
+        for (auto& b : mouseBtns) b = { false, false, b.held };
       }
     };
   };
