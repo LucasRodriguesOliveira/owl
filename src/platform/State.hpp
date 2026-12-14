@@ -1,8 +1,16 @@
 #ifndef OWL_PLATFORM_STATE_H
 #define OWL_PLATFORM_STATE_H
 
+// std
+#include <cerrno>       // errno
+#include <stdexcept>    // std::runtime_error
+#include <system_error> // std::system_error, std::system_category
+
 //wayland
+// wl_display_connect, wl_display_get_registry, wl_registry_add_listener, wl_display_dispatch, wl_display_roundtrip
+// wl_seat_add_listener
 #include <wayland-client-protocol.h>
+#include <xdg/xdg-shell.h> // xdg_wm_base_add_listener
 
 //owl
 #include "WaylandPtr.hpp"
@@ -14,12 +22,15 @@
 
 namespace owl {
   namespace platform {
-    struct State {
-      wl::DataType::DisplayPtr  display;
-      wl::DataType::RegistryPtr registry;
+    using namespace wl::DataType;
+    using namespace core::DataType;
 
-      owl::platform::Global global;
-      owl::platform::Input  input;
+    struct State {
+      DisplayPtr  display;
+      RegistryPtr registry;
+
+      Global global;
+      Input  input;
 
       State(const State&) = delete;
       State& operator=(const State&) = delete;

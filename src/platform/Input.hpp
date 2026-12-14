@@ -7,6 +7,7 @@
 #include <cassert>   // assert
 
 // linux
+// KEY_MAX, BTN_LEFT
 #include <linux/input-event-codes.h>
 
 // owl
@@ -15,6 +16,9 @@
 
 namespace owl {
   namespace platform {
+    using namespace core::DataType;
+    using namespace wl::DataType;
+
     struct KeyState {
       bool pressed{ false };
       bool released{ false };
@@ -23,15 +27,15 @@ namespace owl {
 
     struct Input {
       // first{ x }, second{ y }
-      std::pair<core::DataType::i32, core::DataType::i32> mousePos{};
+      std::pair<i32, i32> mousePos{};
 
-      wl::DataType::KeyboardPtr keyboard;
-      wl::DataType::PointerPtr  pointer;
+      KeyboardPtr keyboard;
+      PointerPtr  pointer;
 
       std::array<KeyState, KEY_MAX> keys{};
       std::array<KeyState, 5> mouseBtns{};
 
-      void Key(core::DataType::ui32 code, bool isDown) {
+      void Key(ui32 code, bool isDown) {
         assert(code < KEY_MAX && "[ERR] Key code is out of bounds");
 
         if (code > KEY_MAX) return;
@@ -47,9 +51,9 @@ namespace owl {
         }
       }
 
-      KeyState& Key(core::DataType::ui32 code) noexcept { return keys[code]; }
+      KeyState& Key(ui32 code) noexcept { return keys[code]; }
 
-      void Button(core::DataType::ui32 code, bool isDown) {
+      void Button(ui32 code, bool isDown) {
         assert(code < mouseBtns.size() && "[ERR] Mouse button code is out of bounds");
 
         if (code > mouseBtns.size()) return;
@@ -65,7 +69,7 @@ namespace owl {
         }
       }
 
-      KeyState& Button(core::DataType::ui32 code) noexcept {
+      KeyState& Button(ui32 code) noexcept {
         assert(code < mouseBtns.size() && "[ERR] Mouse button code is out of bounds");
 
         return mouseBtns[code - BTN_LEFT];

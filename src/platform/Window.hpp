@@ -1,9 +1,22 @@
-#ifndef OWL_ENGINE_WINDOW_H
-#define OWL_ENGINE_WINDOW_H
+#ifndef OWL_PLATFORM_WINDOW_H
+#define OWL_PLATFORM_WINDOW_H
 
 //std
-#include <vector>
-#include <array>
+#include <vector>    // std::vector<T>, std::erase_if
+#include <array>     // std::array<T, N>
+#include <memory>    // std::unique_ptr, std::move, std::make_unique
+#include <stdexcept> // std::runtime_error
+#include <utility>
+
+// wayland
+#include <wayland-util.h> // wl_array
+// wl_callback_listener, wl_compositor_create_surface, wl_surface_commit, wl_surface_frame, wl_callback_add_listener
+// wl_surface_attach, wl_surface_damage_buffer, wl_callback
+#include <wayland-client-protocol.h>
+// xdg_surface_listener, xdg_toplevel_listener, xdg_wm_base_get_xdg_surface, xdg_surface_get_toplevel
+// xdg_surface_add_listener, xdg_toplevel_add_listener, xdg_surface, xdg_surface_ack_configure
+// xdg_toplevel
+#include <xdg/xdg-shell.h>
 
 // owl
 #include "core/DataType.hpp"
@@ -18,12 +31,15 @@ namespace owl {
     extern xdg_toplevel_listener topLevel_listener;
     extern wl_callback_listener frame_listener;
 
+    using namespace core::DataType;
+    using namespace wl::DataType;
+
     struct Window {
       State& state;
-      core::DataType::ui32 width{};
-      core::DataType::ui32 height{};
-      core::DataType::ui32 pendingWidth{};
-      core::DataType::ui32 pendingHeight{};
+      ui32 width{};
+      ui32 height{};
+      ui32 pendingWidth{};
+      ui32 pendingHeight{};
       bool shouldClose{ false };
       bool isConfigured{ false };
       bool isFrameReady{ false };
@@ -32,15 +48,15 @@ namespace owl {
       std::vector<std::unique_ptr<Buffer>> retiredBuffers;
       Buffer* frameBuffer{ nullptr };
 
-      wl::DataType::SurfacePtr surface;
-      wl::DataType::XdgSurfacePtr xdgSurface;
-      wl::DataType::TopLevelPtr topLevel;
-      wl::DataType::CallbackPtr frameCallback;
+      SurfacePtr surface;
+      XdgSurfacePtr xdgSurface;
+      TopLevelPtr topLevel;
+      CallbackPtr frameCallback;
 
       Window(const Window&) = delete;
       Window& operator=(const Window&) = delete;
 
-      Window(State& state, core::DataType::ui32 width, core::DataType::ui32 height)
+      Window(State& state, ui32 width, ui32 height)
         : state{ state }, width{ width }, height{ height }, pendingWidth{ width }, pendingHeight{ height } {
         createBuffers();
 
@@ -102,7 +118,7 @@ namespace owl {
         wl_callback_add_listener(frameCallback.get(), &frame_listener, this);
 
         wl_surface_attach(surface.get(), frameBuffer->buffer.get(), 0, 0);
-        wl_surface_damage_buffer(surface.get(), 0, 0, static_cast<core::DataType::i32>(width), static_cast<core::DataType::i32>(height));
+        wl_surface_damage_buffer(surface.get(), 0, 0, static_cast<i32>(width), static_cast<i32>(height));
 
         frameBuffer->isBusy = true;
 
@@ -127,7 +143,7 @@ namespace owl {
         shouldClose = true;
       }
 
-      void Draw(core::DataType::ui32 x, core::DataType::ui32 y, gfx::BGRA color) {
+      void Draw(ui32 x, ui32 y, gfx::BGRA color) {
         if (!frameBuffer) {
           return;
         }
@@ -135,7 +151,7 @@ namespace owl {
         frameBuffer->DrawPixel(x, y, color);
       }
 
-      void Resize(uint w, uint h) {
+      void Resize(ui32 w, ui32 h) {
         if (w > 0) {
           pendingWidth = w;
         }
@@ -162,7 +178,7 @@ namespace owl {
     };
 
     inline xdg_surface_listener surface_listener {
-      .configure = [](void* data, struct xdg_surface* surface, core::DataType::ui32 serial) {
+      .configure = [](void* data, struct xdg_surface* surface, ui32 serial) {
         // resize
         Window* window{ static_cast<Window*>(data) };
         xdg_surface_ack_configure(surface, serial);
@@ -173,7 +189,7 @@ namespace owl {
     };
 
     inline xdg_toplevel_listener topLevel_listener {
-      .configure = [](void* data, struct xdg_toplevel*, core::DataType::i32 width, core::DataType::i32 height, struct wl_array*) {
+      .configure = [](void* data, struct xdg_toplevel*, i32 width, i32 height, struct wl_array*) {
         Window* window{ static_cast<Window*>(data) };
         window->Resize(width, height);
       },
@@ -183,12 +199,12 @@ namespace owl {
         static_cast<Window*>(data)->Close();
       },
 
-      .configure_bounds = [](void*, struct xdg_toplevel*, core::DataType::i32, core::DataType::i32) {},
+      .configure_bounds = [](void*, struct xdg_toplevel*, i32, i32) {},
       .wm_capabilities  = [](void*, struct xdg_toplevel*, struct wl_array*) {}
     };
 
     inline wl_callback_listener frame_listener {
-      .done = [](void* data, wl_callback*, core::DataType::ui32) {
+      .done = [](void* data, wl_callback*, ui32) {
         Window* window{ static_cast<Window*>(data) };
         window->frameCallback.reset();
         window->isFrameReady = true;
@@ -197,4 +213,4 @@ namespace owl {
   };
 };
 
-#endif //!OWL_ENGINE_WINDOW_H
+#endif //!OWL_PLATFORM_WINDOW_H

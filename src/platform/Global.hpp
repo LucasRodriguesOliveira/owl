@@ -1,9 +1,11 @@
 #ifndef OWL_PLATFORM_GLOBAL_H
 #define OWL_PLATFORM_GLOBAL_H
 
+#include <algorithm> // std::min
+
 //wayland
-#include <wayland-client-core.h>
-#include <wayland-client-protocol.h>
+#include <wayland-util.h>            // wl_interface
+#include <wayland-client-protocol.h> // wl_registry, wl_registry_bind
 
 // owl
 #include "core/DataType.hpp"
@@ -11,11 +13,14 @@
 
 namespace owl {
   namespace platform {
+    using namespace wl::DataType;
+    using namespace core::DataType;
+
     struct Global {
-      wl::DataType::CompositorPtr compositor;
-      wl::DataType::ShmPtr        shm;
-      wl::DataType::ShellPtr      shell;
-      wl::DataType::SeatPtr       seat;
+      CompositorPtr compositor;
+      ShmPtr        shm;
+      ShellPtr      shell;
+      SeatPtr       seat;
 
       bool isPopulated() const noexcept {
         return compositor && shm && shell;
@@ -23,8 +28,8 @@ namespace owl {
     };
 
     template <typename T>
-    T* bindGlobal(wl_registry* registry, core::DataType::ui32 name, const wl_interface& interface, core::DataType::ui32 version) {
-      const core::DataType::ui32 minVersion{ std::min(version, static_cast<core::DataType::ui32>(interface.version)) };
+    T* bindGlobal(wl_registry* registry, ui32 name, const wl_interface& interface, ui32 version) {
+      const ui32 minVersion{ std::min(version, static_cast<ui32>(interface.version)) };
 
       return static_cast<T*>(wl_registry_bind(registry, name, &interface, minVersion));
     }

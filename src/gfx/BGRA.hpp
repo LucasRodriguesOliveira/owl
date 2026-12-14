@@ -1,18 +1,23 @@
 #ifndef OWL_GFX_BGRA_H
 #define OWL_GFX_BGRA_H
 
+// std
+#include <cstddef>  // std::size_t
+
 #include "core/DataType.hpp"
 
 namespace owl {
   namespace gfx {
-    constexpr core::DataType::ui8 MIN{ 0 };
-    constexpr core::DataType::ui8 MAX{ 0xFF };
+    using namespace core::DataType;
+
+    constexpr ui8 MIN{ 0 };
+    constexpr ui8 MAX{ 0xFF };
 
     struct BGRA{
-      core::DataType::ui8 B{};
-      core::DataType::ui8 G{};
-      core::DataType::ui8 R{};
-      core::DataType::ui8 A{};
+      ui8 B{};
+      ui8 G{};
+      ui8 R{};
+      ui8 A{};
 
        [[ nodiscard ]] constexpr static std::size_t size() noexcept {
         return sizeof(BGRA);
