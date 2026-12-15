@@ -1,7 +1,7 @@
 // std
 #include <cstdlib>      // EXIT_SUCCESS
 
-#include "owl.hpp"
+#include <lro/owl.hpp>
 
 int main() {
   owl::Run(600, 800, [](owl::platform::Window& window){

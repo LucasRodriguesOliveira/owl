@@ -16,8 +16,8 @@
 #include <wayland-util.h>
 
 // owl
-#include <core/DataType.hpp>
-#include <platform/Input.hpp>
+#include <lro/core/DataType.hpp>
+#include <lro/platform/Input.hpp>
 
 namespace owl {
   namespace platform {

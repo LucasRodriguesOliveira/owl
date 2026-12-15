@@ -8,7 +8,7 @@
 #include <wayland-client-protocol.h> // wl_registry, wl_registry_bind
 
 // owl
-#include "core/DataType.hpp"
+#include <lro/core/DataType.hpp>
 #include "WaylandPtr.hpp"
 
 namespace owl {

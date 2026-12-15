@@ -7,9 +7,9 @@
 #include <linux/input-event-codes.h>
 
 // owl
-#include "owl.hpp"
-#include "platform/Input.hpp"
-#include "platform/Window.hpp"
+#include <lro/owl.hpp>
+#include <lro/platform/Input.hpp>
+#include <lro/platform/Window.hpp>
 
 
 int main() {

@@ -12,7 +12,7 @@
 
 // owl
 #include "WaylandPtr.hpp"
-#include "core/DataType.hpp"
+#include <lro/core/DataType.hpp>
 
 namespace owl {
   namespace platform {

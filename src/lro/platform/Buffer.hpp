@@ -19,8 +19,8 @@
 #include <wayland-client-protocol.h>
 
 //owl
-#include "core/DataType.hpp"
-#include "gfx/BGRA.hpp"
+#include <lro/core/DataType.hpp>
+#include <lro/gfx/BGRA.hpp>
 #include "State.hpp"
 #include "WaylandPtr.hpp"
 

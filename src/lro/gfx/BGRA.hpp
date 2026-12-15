@@ -4,7 +4,7 @@
 // std
 #include <cstddef>  // std::size_t
 
-#include "core/DataType.hpp"
+#include <lro/core/DataType.hpp>
 
 namespace owl {
   namespace gfx {

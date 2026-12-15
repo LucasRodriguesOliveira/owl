@@ -1,9 +1,9 @@
 #ifndef OWL_H
 #define OWL_H
 
-#include "core/DataType.hpp"
-#include "platform/State.hpp"
-#include "platform/Window.hpp"
+#include <lro/core/DataType.hpp>
+#include <lro/platform/State.hpp>
+#include <lro/platform/Window.hpp>
 
 namespace owl {
   void Run(const core::DataType::ui32 width, const core::DataType::ui32 height, const auto& Fn) {
